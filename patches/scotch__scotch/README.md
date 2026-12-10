@@ -299,6 +299,8 @@ exported here.
   preprocessed, comment-stripped sources match the pre-review one, 20 of 20
   after the review fixes, and 3 of 3 on the final commit after the public
   flag filter was added.
+  A full re-run on the final commits was still in progress when this page
+  was last updated.
 - **AddressSanitizer and UndefinedBehaviorSanitizer.** Eight harness
   configurations, then `dgord` and `dgpart 5` on two graphs with
   3 processes × 3 threads, where the multilevel methods take the
@@ -311,6 +313,11 @@ exported here.
   data race under the two concurrent folds of `dgraphFoldDup()`. None
   mentions the routines that build the coarse graph, and the unpatched
   library gives the same reports on the same runs.
+- **Maintenance manual.** `m.tex` was typeset the way its `Makefile` does
+  it (`latex` three times, then `dvipdf`, TeX Live 2023) for the unpatched
+  tree and for each version of the new text. No error, and the same
+  warnings in all cases. The new subsection, 7.2.2, was read on the
+  rendered page.
 - **Second reading.** A second AI instance was given the commits of
   proposals 1 and 3, the Scotch sources and the style guide, and asked to
   look for defects on its own. It found no correctness defect. Its remarks
@@ -363,9 +370,8 @@ or, from a checkout of this repository,
 - **No run at scale.** Everything ran on 4 cores, with at most 5 processes
   and 1,000,000 vertices. The choice between the proposals is a choice
   between time and memory at sizes that were not measured.
-- **Manual not compiled.** No LaTeX was available. The new subsection of
-  `m_c.tex` was not typeset and the PDFs in `doc/` were not regenerated.
-  The user's guide is unchanged, since the documented behaviour of
+- **Documentation files.** The PDFs shipped in `doc/` were not
+  regenerated. The user's guide is unchanged, since what it says of
   `SCOTCH_dgraphCoarsen()` does not mention compactness.
 - **One mechanism for start indices.** Described under proposal 1.
 - **The end of `dgraphCoarsenBuildSeq()` and `dgraphCoarsenBuildThr()`**
