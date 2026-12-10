@@ -1,0 +1,9 @@
+{
+  "repo": "scotch/scotch",
+  "remote": "https://gitlab.inria.fr/scotch/scotch.git",
+  "base_branch": "master",
+  "base_sha": "275a92121f8a5afb8b94089717fd97e6f55d53cb",
+  "created": "2026-12-10",
+  "patches": 1,
+  "title": "Count coarse edges to build compact graphs in threaded `dgraphCoarsen()`"
+}
