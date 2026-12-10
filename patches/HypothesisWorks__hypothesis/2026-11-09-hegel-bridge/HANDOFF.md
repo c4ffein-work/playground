@@ -1,8 +1,43 @@
 # Handoff: Hypothesis on libhegel
 
-Start here. Written 2026-12-10 at the end of the session that did the work.
-`NOTES.md` beside this file is the full record; read its "Re-cut and review
-(2026-11-09)" section before trusting any number in the older sections.
+Start here. Written 2026-12-10 at the end of the session that did the work,
+for a reader who has only this repository. `NOTES.md` beside this file is
+the full record; read its "Re-cut and review (2026-11-09)" section before
+trusting any number in the older sections.
+
+## What this is
+
+An experiment, done for the owner of this repository, on one question:
+could Hypothesis (the Python property-based testing library) run on
+libhegel, the Rust engine behind the Hegel libraries, instead of porting
+its own engine to Rust (HypothesisWorks/hypothesis issue 4740)?
+
+Vocabulary used below and in the notes:
+
+- **libhegel**: the engine, a C-ABI library in `libhegel/` of the
+  hegeldev/hegel monorepo. **hegeltest**: Hegel's own Python frontend on
+  PyPI; its pyo3 extension is `hegel._native`.
+- **The bridge**: Hypothesis's API on top of libhegel, reached through
+  `hegel._native`. It has a Hegel half (new libhegel entry points, plus an
+  interpreter in the Python frontend that generates a whole strategy's
+  value in one call) and a Hypothesis half (a provider, a runner selected
+  by `HYPOTHESIS_ENGINE=hegel`, and a compiler from strategies to the
+  interpreter's tree). Python only on the Hypothesis side.
+- **The lazy diffuse pool**: an unrelated small speed fix to libhegel found
+  along the way, cut as its own patch.
+
+Result in one paragraph: it works as an experiment. Both engines agree on
+what a choice sequence means, which is tested; Hypothesis's own cover
+suite passes 3925 of about 4000 tests under the flag; large structured
+inputs generate several times faster; shrinking usually needs more test
+calls. It is not a drop-in: no example database, no explain phase,
+different flaky and health-check wording, and nothing is upstream.
+
+Nothing here was sent to either upstream by the session. The owner opened
+hegeldev/hegel issue 68 himself, about a separate float bug; see below.
+
+How this repository works (patch series under `patches/`, scratch clones
+under the gitignored `clones/`) is in `AGENTS.md` and `patches/README.md`.
 
 ## Where things are
 
