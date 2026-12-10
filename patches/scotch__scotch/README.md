@@ -293,14 +293,14 @@ exported here.
   pattern, seed and folding mode, run with 1, 3 and 5 threads, with the
   flag set, and with different thread counts on different processes, on
   `Debug` builds with all internal checks on.
-  Proposal 3: 79 of 79 cases identical before the last review fixes, and
-  20 of 20 after.
-  Proposals 1 and 2 (same coarsening code): 93 of 93 on a revision whose
-  preprocessed, comment-stripped sources match the pre-review one, 20 of 20
-  after the review fixes, and 3 of 3 on the final commit after the public
-  flag filter was added.
-  A full re-run on the final commits was still in progress when this page
-  was last updated.
+  On the final commits, proposal 3 gives identical graphs in 79 of 79
+  cases. Proposal 1 does in 79 of 79 through a scratch entry point that
+  lets the flag through, so that both paths are exercised: the flag yields
+  a non-compact graph in the 34 cases without folding, and folding
+  compacts it in the other 45. It also does in 20 of 20 through the real
+  `SCOTCH_dgraphCoarsen()`, where the flag is ignored. Proposal 2 has the
+  same coarsening code as proposal 1. No run that should be compact left
+  a hole.
 - **AddressSanitizer and UndefinedBehaviorSanitizer.** Eight harness
   configurations, then `dgord` and `dgpart 5` on two graphs with
   3 processes × 3 threads, where the multilevel methods take the
